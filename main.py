@@ -2,9 +2,21 @@ from fastapi import FastAPI, UploadFile, File, Query
 from io import BytesIO
 import pandas as pd
 from datetime import datetime, date, timedelta
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 DATA = {}
+
 
 # ========= IMPORTAÇÃO =========
 @app.post("/importar-planilha")
@@ -120,3 +132,4 @@ def dashboard_filial(codigo: int, data: date = Query(...)):
         "linhas_consideradas": int(len(df_f)),
         "titulos": titulos
     }
+
